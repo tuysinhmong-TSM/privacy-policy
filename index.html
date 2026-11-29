@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chính sách bảo mật — Luyện gõ phím điện thoại</title>
+  <meta name="description" content="Chính sách Bảo mật chính thức của ứng dụng Luyện gõ phím điện thoại do Đại Mộng Trường Sinh phát triển trên nền tảng Android." />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root {
+      --bg: #F6F7FB;
+      --surface: #FFFFFF;
+      --border: #E2E8F2;
+      --divider: rgba(15, 23, 42, 0.08);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-section: #64748B;
+      --accent: #4F46E5;
+      --accent-soft: rgba(79, 70, 229, 0.10);
+      --emerald: #059669;
+      --amber: #D97706;
+      --dot: rgba(71, 85, 105, 0.70);
+      --toast-bg: #0F172A;
+      --toast-fg: #F8FAFC;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0B0E17;
+        --surface: #131826;
+        --border: rgba(255, 255, 255, 0.085);
+        --divider: rgba(255, 255, 255, 0.08);
+        --text-primary: #F4F6FB;
+        --text-secondary: #9AA6BF;
+        --text-section: #64718E;
+        --accent: #6366F1;
+        --accent-soft: rgba(99, 102, 241, 0.16);
+        --emerald: #34D399;
+        --amber: #FBBF24;
+        --dot: rgba(154, 166, 191, 0.70);
+        --toast-bg: #1E293B;
+        --toast-fg: #F8FAFC;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0B0E17;
+      --surface: #131826;
+      --border: rgba(255, 255, 255, 0.085);
+      --divider: rgba(255, 255, 255, 0.08);
+      --text-primary: #F4F6FB;
+      --text-secondary: #9AA6BF;
+      --text-section: #64718E;
+      --accent: #6366F1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --emerald: #34D399;
+      --amber: #FBBF24;
+      --dot: rgba(154, 166, 191, 0.70);
+      --toast-bg: #1E293B;
+      --toast-fg: #F8FAFC;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text-secondary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Bar matching PrivacyPolicyScreen._buildTopBar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-spacer {
+      width: 38px;
+      flex-shrink: 0;
+    }
+
+    .topbar-title {
+      margin: 0;
+      font-size: 17.5px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      text-align: center;
+      flex: 1;
+    }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .theme-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.95);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 2px;
+      background: transparent;
+      transition: background-color 0.2s ease;
+    }
+
+    .progress-track.visible {
+      background: var(--divider);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    /* Main Document Container */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 20px 44px;
+    }
+
+    .doc-header h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .doc-meta {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      line-height: 1.45;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .divider {
+      border: 0;
+      height: 1px;
+      background: var(--divider);
+      margin: 22px 0;
+    }
+
+    /* Section Headings */
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-size: 17px;
+      line-height: 1.35;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .section-num {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .sub-heading {
+      margin: 16px 0 6px;
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sub-heading.first {
+      margin-top: 4px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 14.8px;
+      line-height: 1.68;
+      color: var(--text-secondary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Editorial Quotes (Emerald / Accent / Amber left bar) */
+    .quote {
+      margin: 12px 0 14px;
+      padding: 2px 0 2px 14px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .quote.emerald {
+      border-left-color: var(--emerald);
+      margin-top: 2px;
+    }
+
+    .quote.amber {
+      border-left-color: var(--amber);
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+
+    .quote.tight-bottom {
+      margin-bottom: 0;
+    }
+
+    .quote-label {
+      margin: 0 0 4px;
+      font-size: 13.8px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .quote.emerald .quote-label {
+      color: var(--emerald);
+    }
+
+    .quote.accent .quote-label {
+      color: var(--accent);
+    }
+
+    /* Bullet Lists */
+    .bullet-list {
+      list-style: none;
+      margin: 8px 0 12px;
+      padding: 0 0 0 4px;
+    }
+
+    .bullet-list.tight {
+      margin-top: 6px;
+    }
+
+    .bullet-list > li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 8px;
+      font-size: 14.5px;
+      line-height: 1.64;
+      color: var(--text-secondary);
+    }
+
+    .bullet-list.wide > li {
+      margin-bottom: 10px;
+    }
+
+    .bullet-list.compact > li {
+      margin-bottom: 6px;
+    }
+
+    .bullet-list > li:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullet-list > li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--dot);
+    }
+
+    .bullet-list .bullet-list {
+      margin: 6px 0 2px;
+      padding-left: 12px;
+    }
+
+    /* Link Rows (Section 3) */
+    .link-group {
+      margin-top: 10px;
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 6px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .link-row:hover {
+      background: var(--accent-soft);
+    }
+
+    .link-main {
+      min-width: 0;
+      flex: 1;
+      text-decoration: none;
+    }
+
+    .link-title {
+      display: block;
+      font-size: 14.2px;
+      line-height: 1.35;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .link-url {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.8px;
+      line-height: 1.35;
+      color: var(--accent);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .row-divider {
+      border: 0;
+      height: 1px;
+      background: var(--divider);
+      margin: 0;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Email Row (Section 10) */
+    .email-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 4px;
+      margin: 4px 0;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .email-row:hover {
+      background: var(--accent-soft);
+    }
+
+    .email-text {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .email-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .email-link:hover {
+      text-decoration: underline;
+    }
+
+    .email-copy {
+      color: var(--accent);
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--divider);
+      text-align: center;
+    }
+
+    .copyright {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text-section);
+    }
+
+    .back-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--accent);
+      font-size: 13.8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .back-top-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: var(--toast-bg);
+      color: var(--toast-fg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (min-width: 720px) {
+      .container {
+        padding: 28px 32px 56px;
+      }
+      .doc-header h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-spacer" aria-hidden="true"></div>
+      <div class="topbar-title">Chính sách bảo mật</div>
+      <button type="button" class="theme-btn" id="themeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Chuyển giao diện Sáng hoặc Tối">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="progress-track" id="progressTrack">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <div class="doc-header">
+      <h1>Luyện gõ phím điện thoại</h1>
+      <p class="doc-meta">Đại Mộng Trường Sinh &nbsp;·&nbsp; Android &nbsp;·&nbsp; Hiệu lực từ 29/11/2026</p>
+      <hr class="divider" />
+    </div>
+
+    <!-- Section 1 -->
+    <section aria-labelledby="s1">
+      <h2 class="section-heading" id="s1">
+        <span class="section-num">1.</span>
+        <span>Giới thiệu &amp; Chấp nhận điều khoản</span>
+      </h2>
+      <p>
+        Chính sách Bảo mật này mô tả rõ ràng, minh bạch cách <strong>Đại Mộng Trường Sinh</strong>
+        ("chúng tôi") xử lý dữ liệu trên thiết bị, sử dụng quyền hệ thống Android, tích hợp dịch vụ
+        quảng cáo bên thứ ba và phân định trách nhiệm khi bạn sử dụng ứng dụng
+        <strong>Luyện gõ phím điện thoại</strong>.
+      </p>
+      <p>
+        Ứng dụng không yêu cầu đăng ký tài khoản và chúng tôi không vận hành máy chủ riêng để thu thập
+        hay lưu trữ dữ liệu luyện tập của người dùng. Việc bạn cài đặt và sử dụng ứng dụng đồng nghĩa
+        với việc bạn đã đọc, hiểu và đồng ý với toàn bộ Chính sách này; nếu không đồng ý với bất kỳ
+        nội dung nào, vui lòng ngừng sử dụng và gỡ cài đặt ứng dụng.
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 2 -->
+    <section aria-labelledby="s2">
+      <h2 class="section-heading" id="s2">
+        <span class="section-num">2.</span>
+        <span>Dữ liệu cục bộ &amp; Cam kết về nội dung gõ phím</span>
+      </h2>
+      <div class="quote emerald">
+        <div class="quote-label">Cam kết rõ ràng về nội dung gõ</div>
+        <p>
+          Trong ứng dụng, bạn gõ trực tiếp bằng bàn phím có sẵn trên điện thoại của mình vào các màn hình
+          luyện tập, kiểm tra tốc độ và trò chơi. Ứng dụng <strong>không phải là bàn phím hệ thống</strong>,
+          không can thiệp vào việc nhập liệu toàn máy và tuyệt đối
+          <strong>không đọc, không ghi lại, không theo dõi</strong> bất kỳ nội dung nào bạn gõ ở các ứng dụng
+          khác (như tin nhắn, mật khẩu, ngân hàng, trình duyệt...). Chúng tôi
+          <strong>không thu thập, không gửi lên máy chủ và không có quyền truy cập</strong> vào nội dung bạn gõ
+          hay dữ liệu luyện tập cá nhân.
+        </p>
+      </div>
+      <p>
+        Toàn bộ dữ liệu dưới đây chỉ được xử lý và lưu cục bộ trực tiếp trên thiết bị Android của bạn để phục vụ việc luyện tập:
+      </p>
+      <ul class="bullet-list">
+        <li>
+          <strong>Hồ sơ hiển thị:</strong> Tên hiển thị do bạn tự đặt và ảnh đại diện (biểu tượng có sẵn hoặc 01 ảnh bạn tự chọn từ thiết bị).
+        </li>
+        <li>
+          <strong>Tiến độ, lịch sử &amp; thống kê luyện tập:</strong> Trạng thái hoàn thành bài học theo lộ trình, tiến độ bài tập, lịch sử phiên gõ (tốc độ WPM, độ chính xác, thời lượng), kết quả bài kiểm tra tốc độ, điểm số trò chơi, thống kê từ/ký tự hay gõ sai (bao gồm trạng thái ẩn/khôi phục) và danh sách bài văn bản đánh dấu yêu thích.
+        </li>
+        <li>
+          <strong>Văn bản tự nhập:</strong> Các đoạn văn bản bạn tự nhập hoặc dán vào chế độ Luyện tập tự do chỉ được xử lý tạm thời trên thiết bị trong suốt phiên luyện tập để đối chiếu ký tự và chấm kết quả; không được gửi ra bên ngoài.
+        </li>
+        <li>
+          <strong>Cài đặt &amp; thông số vận hành cục bộ:</strong> Giao diện (Sáng/Tối/Hệ thống), ngôn ngữ giao diện, ngôn ngữ luyện tập, âm thanh, rung phản hồi, mục tiêu thời gian mỗi ngày, khung giờ nhắc nhở và bộ đếm phiên hợp lệ cục bộ dùng để điều tiết tần suất hiển thị quảng cáo.
+        </li>
+      </ul>
+      <p>
+        Ứng dụng <strong>không</strong> yêu cầu hay thu thập họ tên pháp lý, email, số điện thoại, địa chỉ, vị trí GPS chính xác, danh bạ, tin nhắn, camera hay bản ghi âm (toàn bộ hiệu ứng âm thanh trong ứng dụng được tạo sẵn nội bộ); đồng thời <strong>không</strong> tích hợp Firebase Analytics, Crashlytics hay công cụ theo dõi hành vi bên thứ ba nào ngoài dịch vụ quảng cáo Google AdMob nêu tại Mục 3.
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 3 -->
+    <section aria-labelledby="s3">
+      <h2 class="section-heading" id="s3">
+        <span class="section-num">3.</span>
+        <span>Quảng cáo &amp; Dịch vụ bên thứ ba (Google AdMob)</span>
+      </h2>
+      <p>
+        Để duy trì ứng dụng miễn phí, chúng tôi tích hợp SDK quảng cáo <strong>Google AdMob</strong> (do Google LLC cung cấp và vận hành) với 03 định dạng:
+      </p>
+      <ul class="bullet-list">
+        <li>
+          <strong>Quảng cáo biểu ngữ (Banner):</strong> Hiển thị tại một số màn hình nhất định trong ứng dụng (không hiển thị trong lúc đang gõ).
+        </li>
+        <li>
+          <strong>Quảng cáo xen kẽ (Interstitial):</strong> Xuất hiện theo tần suất giới hạn sau khi kết thúc phiên luyện tập.
+        </li>
+        <li>
+          <strong>Quảng cáo có thưởng (Rewarded):</strong> Chỉ hiển thị khi bạn chủ động chọn xem để nhận lượt hồi sinh trong trò chơi.
+        </li>
+      </ul>
+      <p>
+        Khi tải và hiển thị quảng cáo, SDK Google AdMob có thể tự động thu thập và xử lý một số dữ liệu kỹ thuật phục vụ phân phối quảng cáo, đo lường hiệu quả và chống gian lận, bao gồm:
+      </p>
+      <ul class="bullet-list compact">
+        <li>Mã định danh quảng cáo Android (Advertising ID — AAID).</li>
+        <li>Địa chỉ IP (có thể dùng để ước lượng khu vực địa lý chung).</li>
+        <li>Thông tin kỹ thuật của thiết bị (dòng máy, phiên bản hệ điều hành Android, ngôn ngữ thiết bị).</li>
+        <li>Dữ liệu tương tác với quảng cáo (lượt hiển thị, lượt nhấn) và dữ liệu chẩn đoán hiệu năng SDK.</li>
+      </ul>
+      <p>
+        Toàn bộ dữ liệu kỹ thuật nêu trên do <strong>Google LLC</strong> trực tiếp thu thập, lưu giữ và xử lý trên hệ thống của Google theo chính sách riêng của Google. <strong>Đại Mộng Trường Sinh</strong> không thu thập, không lưu trữ, không có quyền truy cập vào dữ liệu đó và không chịu trách nhiệm đối với quy trình xử lý dữ liệu hay nội dung quảng cáo do bên thứ ba phân phối qua mạng lưới Google AdMob. Bạn có thể tham khảo chi tiết tại:
+      </p>
+
+      <div class="link-group">
+        <div class="link-row">
+          <a class="link-main" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+            <span class="link-title">Chính sách quyền riêng tư của Google</span>
+            <span class="link-url">https://policies.google.com/privacy</span>
+          </a>
+          <button type="button" class="copy-btn" data-copy="https://policies.google.com/privacy" data-label="liên kết chính sách Google" title="Sao chép liên kết">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>Sao chép</span>
+          </button>
+        </div>
+        <hr class="row-divider" />
+        <div class="link-row">
+          <a class="link-main" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+            <span class="link-title">Cách Google sử dụng thông tin từ ứng dụng đối tác</span>
+            <span class="link-url">https://policies.google.com/technologies/partner-sites</span>
+          </a>
+          <button type="button" class="copy-btn" data-copy="https://policies.google.com/technologies/partner-sites" data-label="liên kết đối tác Google" title="Sao chép liên kết">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>Sao chép</span>
+          </button>
+        </div>
+        <hr class="row-divider" />
+        <div class="link-row">
+          <a class="link-main" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">
+            <span class="link-title">Chính sách công nghệ quảng cáo của Google</span>
+            <span class="link-url">https://policies.google.com/technologies/ads</span>
+          </a>
+          <button type="button" class="copy-btn" data-copy="https://policies.google.com/technologies/ads" data-label="liên kết công nghệ quảng cáo Google" title="Sao chép liên kết">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>Sao chép</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="quote accent tight-bottom">
+        <div class="quote-label">Quản lý tùy chọn quảng cáo</div>
+        <p>
+          Bạn có thể đặt lại Mã quảng cáo Android hoặc quản lý tùy chọn quảng cáo cá nhân hóa bất kỳ lúc nào tại <strong>Cài đặt thiết bị → Google → Quảng cáo (Ads)</strong> (và thông qua các tùy chọn quyền riêng tư áp dụng tại quốc gia/khu vực của bạn nếu có). Việc tắt quảng cáo cá nhân hóa chỉ thay đổi mức độ cá nhân hóa nội dung quảng cáo; ứng dụng vẫn hiển thị quảng cáo thông thường để duy trì dịch vụ miễn phí.
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 4 -->
+    <section aria-labelledby="s4">
+      <h2 class="section-heading" id="s4">
+        <span class="section-num">4.</span>
+        <span>Quyền truy cập thiết bị Android &amp; Mục đích cụ thể</span>
+      </h2>
+      <p>Ứng dụng chỉ yêu cầu và sử dụng các quyền tối thiểu cần thiết cho từng tính năng:</p>
+      <ul class="bullet-list wide">
+        <li>
+          <strong>Chọn ảnh đại diện:</strong> Sử dụng bộ chọn ảnh của hệ thống Android (hoặc trình chọn tệp hệ thống trên phiên bản Android cũ), chỉ nhận đúng 01 ảnh duy nhất bạn chủ động chọn. Ứng dụng đã chủ động loại bỏ hoàn toàn quyền đọc toàn bộ thư viện ảnh/video (READ_MEDIA_IMAGES, READ_MEDIA_VIDEO).
+        </li>
+        <li>
+          <strong>Thông báo &amp; Khởi động cùng thiết bị (POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED):</strong> Chỉ dùng để đặt lịch nhắc luyện gõ hằng ngày cục bộ trên điện thoại theo múi giờ của máy và khôi phục lịch nhắc sau khi khởi động lại thiết bị; không sử dụng máy chủ gửi thông báo đẩy.
+        </li>
+        <li>
+          <strong>Rung phản hồi (VIBRATE):</strong> Tạo phản hồi xúc giác nhẹ khi gõ hoặc chơi trò chơi; có thể bật/tắt bất kỳ lúc nào trong phần Cài đặt.
+        </li>
+        <li>
+          <strong>Xuất báo cáo PDF &amp; Chia sẻ:</strong> Chỉ hoạt động khi bạn chủ động bấm xuất báo cáo thành tích PDF (lưu vào thư mục Downloads/TypingMobile trên Android 10 trở lên hoặc vị trí lưu do bạn chọn) hay chia sẻ qua hộp thoại hệ thống Android.
+        </li>
+        <li>
+          <strong>Kết nối Internet &amp; Mã quảng cáo (INTERNET, ACCESS_NETWORK_STATE, AD_ID và các quyền kỹ thuật liên quan do SDK Google Mobile Ads tự động khai báo khi biên dịch):</strong> Chỉ phục vụ việc tải quảng cáo Google AdMob và mở trang ứng dụng trên Google Play khi bạn chủ động nhấn Đánh giá ứng dụng; tuyệt đối không dùng để truyền nội dung gõ phím ra ngoài.
+        </li>
+      </ul>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 5 -->
+    <section aria-labelledby="s5">
+      <h2 class="section-heading" id="s5">
+        <span class="section-num">5.</span>
+        <span>Chia sẻ dữ liệu &amp; Lưu trữ cục bộ trên thiết bị</span>
+      </h2>
+      <p>
+        Chúng tôi <strong>cam kết không bán, không cho thuê, không trao đổi và không chia sẻ</strong> bất kỳ nội dung cá nhân hay dữ liệu luyện tập nào của bạn cho bên thứ ba (ngoài dữ liệu kỹ thuật do SDK Google AdMob trực tiếp xử lý như nêu tại Mục 3).
+      </p>
+      <p>
+        Ứng dụng chủ động tắt tính năng sao lưu tự động lên đám mây của Android (allowBackup="false") nhằm đảm bảo dữ liệu luyện tập luôn nằm gọn trên thiết bị và tránh sai lệch cơ sở dữ liệu khi cài đặt lại. Dữ liệu cục bộ chỉ rời khỏi vùng lưu trữ riêng của ứng dụng khi chính bạn chủ động thao tác:
+      </p>
+      <ul class="bullet-list">
+        <li>
+          <strong>Xuất báo cáo PDF:</strong> Khi bạn chủ động xuất báo cáo thành tích PDF, tệp sẽ được lưu vào thư mục Downloads/TypingMobile trên thiết bị (hoặc vị trí lưu do bạn trực tiếp chọn).
+        </li>
+        <li>
+          <strong>Chia sẻ chủ động:</strong> Khi bạn tự bấm nút Chia sẻ đối với báo cáo PDF hoặc liên kết ứng dụng, tệp hoặc nội dung sẽ đi qua ứng dụng bên thứ ba mà chính bạn lựa chọn trên thiết bị (như Zalo, Gmail, Google Drive...). Việc xử lý dữ liệu sau đó thuộc phạm vi chính sách bảo mật của ứng dụng nhận.
+        </li>
+      </ul>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 6 -->
+    <section aria-labelledby="s6">
+      <h2 class="section-heading" id="s6">
+        <span class="section-num">6.</span>
+        <span>Bảo mật dữ liệu, Thời gian lưu giữ &amp; Miễn trừ trách nhiệm</span>
+      </h2>
+
+      <h3 class="sub-heading first">6.1. Phạm vi lưu trữ &amp; Thời gian lưu giữ</h3>
+      <p>
+        Dữ liệu cục bộ được lưu trong vùng lưu trữ riêng do hệ điều hành Android cấp phát cho ứng dụng. Vì nhà phát triển không thu thập hay lưu giữ dữ liệu người dùng trên máy chủ, <strong>thời gian lưu giữ dữ liệu phía nhà phát triển bằng 0</strong>; dữ liệu chỉ tồn tại trên thiết bị của bạn cho đến khi bạn tự xóa dữ liệu ứng dụng hoặc gỡ cài đặt.
+      </p>
+
+      <h3 class="sub-heading">6.2. Trách nhiệm tự bảo vệ của người dùng</h3>
+      <p>
+        Vì toàn bộ dữ liệu luyện tập nằm hoàn toàn trên thiết bị Android của bạn, trách nhiệm bảo vệ thiết bị và dữ liệu thuộc về bạn. Bạn được khuyến nghị:
+      </p>
+      <ul class="bullet-list compact">
+        <li>Bảo vệ thiết bị bằng khóa màn hình, giữ hệ điều hành Android luôn cập nhật và tránh cài đặt phần mềm không rõ nguồn gốc.</li>
+        <li>Chủ động xuất báo cáo PDF nếu muốn lưu giữ kết quả thành tích trước khi đổi máy, đặt lại thiết bị hoặc gỡ cài đặt ứng dụng (vì ứng dụng không tự động sao lưu dữ liệu lên đám mây).</li>
+        <li>Tự quản lý và bảo mật các tệp báo cáo PDF sau khi đã lưu ra thư mục Downloads/TypingMobile (hoặc vị trí bạn chọn) hay chia sẻ ra ứng dụng bên thứ ba, vì các tệp này nằm ngoài vùng lưu trữ riêng của ứng dụng.</li>
+      </ul>
+
+      <h3 class="sub-heading">6.3. Giới hạn &amp; Miễn trừ trách nhiệm</h3>
+      <div class="quote amber">
+        <p>
+          Ứng dụng được cung cấp theo tình trạng hiện có nhằm phục vụ mục đích học tập và rèn luyện kỹ năng cá nhân. Chúng tôi nỗ lực duy trì sự ổn định nhưng không bảo đảm ứng dụng hoạt động hoàn toàn không gián đoạn hay không có lỗi kỹ thuật trên mọi thiết bị và mọi phiên bản hệ điều hành tùy biến. Không có phương thức lưu trữ điện tử nào bảo đảm an toàn tuyệt đối 100%; do đó chúng tôi không cam kết tính an toàn tuyệt đối đối với dữ liệu lưu cục bộ ngoài phạm vi kiểm soát kỹ thuật hợp lý của ứng dụng.
+        </p>
+      </div>
+      <p>
+        <strong>Trong phạm vi tối đa được pháp luật áp dụng cho phép, Đại Mộng Trường Sinh</strong> không chịu trách nhiệm bồi thường đối với bất kỳ tổn thất, mất mát, hư hỏng, gián đoạn sử dụng, tiết lộ hoặc truy cập trái phép dữ liệu nào phát sinh từ các nguyên nhân nằm ngoài tầm kiểm soát hợp lý của ứng dụng — bao gồm nhưng không giới hạn ở: mất hoặc bị đánh cắp thiết bị, thiết bị đã can thiệp quyền hệ thống (root/ROM tùy biến), hỏng phần cứng, lỗi hệ điều hành Android, tác động từ phần mềm độc hại trên thiết bị, thao tác xóa nhầm của người dùng, gỡ cài đặt hoặc đặt lại thiết bị mà chưa xuất báo cáo PDF, lộ tệp báo cáo PDF sau khi xuất/chia sẻ, hoặc nội dung quảng cáo, đường dẫn ngoài và sự cố kỹ thuật từ dịch vụ bên thứ ba (Google Play, Google AdMob, ứng dụng nhận tệp chia sẻ).
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 7 -->
+    <section aria-labelledby="s7">
+      <h2 class="section-heading" id="s7">
+        <span class="section-num">7.</span>
+        <span>Quyền kiểm soát dữ liệu của bạn</span>
+      </h2>
+      <ul class="bullet-list wide">
+        <li>
+          <strong>Xem, chỉnh sửa &amp; trích xuất:</strong> Bạn có thể đổi tên hiển thị, đổi/xóa ảnh đại diện, ẩn/khôi phục từ gõ sai, thay đổi cài đặt cá nhân và xuất báo cáo thành tích PDF bất cứ lúc nào trong ứng dụng.
+        </li>
+        <li>
+          <strong>Xóa dữ liệu ngay trong ứng dụng:</strong>
+          <ul class="bullet-list compact">
+            <li><strong>Xóa tiến trình:</strong> Đặt lại tiến độ bài học theo ngôn ngữ đang chọn hoặc toàn bộ; giữ nguyên lịch sử phiên gõ.</li>
+            <li><strong>Đặt lại toàn bộ dữ liệu:</strong> Xóa tiến trình bài học, lịch sử phiên gõ và đưa các cài đặt chính (âm thanh, rung phản hồi, giao diện, mục tiêu hằng ngày, nhắc nhở) về mặc định.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Xóa sạch hoàn toàn &amp; thu hồi quyền:</strong> Để xóa vĩnh viễn toàn bộ dữ liệu cục bộ trên thiết bị (bao gồm hồ sơ, ảnh đại diện nội bộ, điểm trò chơi, kết quả kiểm tra, thống kê lỗi và mọi dữ liệu khác), bạn có thể dùng chức năng Xóa dữ liệu ứng dụng trong Cài đặt hệ thống Android hoặc gỡ cài đặt ứng dụng. Bạn cũng có thể thu hồi quyền Thông báo hoặc đặt lại Mã quảng cáo bất kỳ lúc nào trong Cài đặt Android.
+        </li>
+      </ul>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 8 -->
+    <section aria-labelledby="s8">
+      <h2 class="section-heading" id="s8">
+        <span class="section-num">8.</span>
+        <span>Quyền riêng tư của trẻ em</span>
+      </h2>
+      <p>
+        Ứng dụng hướng tới người dùng phổ thông và <strong>không</strong> nhắm mục tiêu riêng tới trẻ em dưới 13 tuổi (hoặc độ tuổi đồng ý tối thiểu theo pháp luật áp dụng tại nơi bạn cư trú). Chúng tôi không cố ý thu thập thông tin định danh cá nhân từ trẻ em. Nếu bạn là phụ huynh hoặc người giám hộ và có thắc mắc hoặc yêu cầu liên quan đến quyền riêng tư hay quảng cáo trong ứng dụng, vui lòng liên hệ qua email tại Mục 10 để được hỗ trợ kịp thời.
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 9 -->
+    <section aria-labelledby="s9">
+      <h2 class="section-heading" id="s9">
+        <span class="section-num">9.</span>
+        <span>Bản quyền &amp; Trách nhiệm đối với nội dung tự nhập</span>
+      </h2>
+      <ul class="bullet-list wide">
+        <li>
+          <strong>Quyền sở hữu của ứng dụng:</strong> Toàn bộ mã nguồn, thiết kế giao diện, biểu trưng, hiệu ứng âm thanh tổng hợp nội bộ và hệ thống bài học/bài tập biên soạn sẵn thuộc quyền sở hữu hợp pháp của Đại Mộng Trường Sinh. Nghiêm cấm sao chép, dịch ngược, sửa đổi, phân phối lại hoặc khai thác thương mại trái phép khi chưa có sự đồng ý bằng văn bản.
+        </li>
+        <li>
+          <strong>Nội dung do người dùng tự đưa vào:</strong> Bạn giữ quyền đối với mọi văn bản hoặc hình ảnh do chính bạn tự nhập, dán hoặc chọn vào ứng dụng trên thiết bị cá nhân, đồng thời tự chịu hoàn toàn trách nhiệm trước pháp luật (bao gồm bản quyền, quyền riêng tư của bên thứ ba và tính hợp pháp của nội dung). Nhà phát triển không kiểm duyệt, không lưu trữ và không chịu bất kỳ trách nhiệm hay khiếu nại nào phát sinh từ nội dung do người dùng tự đưa vào.
+        </li>
+      </ul>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 10 -->
+    <section aria-labelledby="s10">
+      <h2 class="section-heading" id="s10">
+        <span class="section-num">10.</span>
+        <span>Thay đổi chính sách, Hiệu lực &amp; Liên hệ</span>
+      </h2>
+      <p>
+        Chúng tôi có quyền cập nhật, điều chỉnh Chính sách Bảo mật này khi ứng dụng thay đổi tính năng hoặc để tuân thủ quy định pháp luật hiện hành và chính sách của Google Play. Phiên bản cập nhật có hiệu lực kể từ Ngày hiệu lực mới ghi ở đầu tài liệu; việc bạn tiếp tục sử dụng ứng dụng sau thời điểm đó đồng nghĩa với việc bạn chấp nhận Chính sách sửa đổi. Trường hợp bất kỳ nội dung nào trong Chính sách này bị hạn chế hiệu lực theo quy định pháp luật bắt buộc tại nơi bạn cư trú, các phần còn lại vẫn giữ nguyên hiệu lực áp dụng đầy đủ.
+      </p>
+      <p>
+        Mọi câu hỏi, góp ý hoặc khiếu nại liên quan đến quyền riêng tư, dữ liệu hay bản quyền nội dung xin vui lòng liên hệ trước với chúng tôi để được tiếp nhận và giải quyết kịp thời:
+      </p>
+      <ul class="bullet-list">
+        <li><strong>Nhà phát triển:</strong> Đại Mộng Trường Sinh</li>
+      </ul>
+      <div class="email-row">
+        <div class="email-text">
+          <strong>Email hỗ trợ:</strong>
+          <a class="email-link" href="mailto:tuysinhmong@gmail.com">tuysinhmong@gmail.com</a>
+        </div>
+        <button type="button" class="copy-btn email-copy" data-copy="tuysinhmong@gmail.com" data-label="email hỗ trợ">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Sao chép</span>
+        </button>
+      </div>
+      <ul class="bullet-list tight">
+        <li>
+          <strong>Cam kết phản hồi:</strong> Chúng tôi cam kết tiếp nhận và giải quyết mọi thắc mắc, yêu cầu hợp lệ của bạn một cách kịp thời, minh bạch và tôn trọng.
+        </li>
+      </ul>
+    </section>
+
+    <footer class="doc-footer">
+      <p class="copyright">© 2026 Đại Mộng Trường Sinh · Luyện gõ phím điện thoại</p>
+      <button type="button" class="back-top-btn" id="backToTop">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+        <span>Lên đầu trang</span>
+      </button>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var progressTrack = document.getElementById('progressTrack');
+      var progressFill = document.getElementById('progressFill');
+      var backToTop = document.getElementById('backToTop');
+      var themeToggle = document.getElementById('themeToggle');
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      function updateProgress() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        var visible = scrollTop > 8;
+        progressTrack.classList.toggle('visible', visible);
+        var pct = visible && maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+        progressFill.style.width = pct.toFixed(2) + '%';
+      }
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+      updateProgress();
+
+      backToTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-copy');
+          var label = btn.getAttribute('data-label') || 'nội dung';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(function () {
+              showToast('Đã sao chép ' + label);
+            }).catch(function () {
+              showToast('Không thể sao chép tự động');
+            });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = val;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              showToast('Đã sao chép ' + label);
+            } catch (e) {
+              showToast('Không thể sao chép tự động');
+            }
+            document.body.removeChild(ta);
+          }
+        });
+      });
+
+      function isDarkNow() {
+        var explicit = document.documentElement.getAttribute('data-theme');
+        if (explicit === 'dark') return true;
+        if (explicit === 'light') return false;
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+
+      themeToggle.addEventListener('click', function () {
+        var next = isDarkNow() ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+      });
+    })();
+  </script>
+</body>
+</html>
