@@ -101,9 +101,28 @@
       gap: 12px;
     }
 
-    .topbar-spacer {
-      width: 38px;
+    .lang-link {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lang-link:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .topbar-title {
@@ -503,7 +522,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="topbar-spacer" aria-hidden="true"></div>
+      <a class="lang-link" href="./privacy_en.html" title="View English version" aria-label="Switch to English">EN</a>
       <div class="topbar-title">Chính sách bảo mật</div>
       <button type="button" class="theme-btn" id="themeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Chuyển giao diện Sáng hoặc Tối">
         <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -520,7 +539,7 @@
   <main class="container" id="top">
     <div class="doc-header">
       <h1>Luyện gõ phím điện thoại</h1>
-      <p class="doc-meta">Đại Mộng Trường Sinh &nbsp;·&nbsp; Android &nbsp;·&nbsp; Hiệu lực từ 29/11/2026</p>
+      <p class="doc-meta">Đại Mộng Trường Sinh &nbsp;·&nbsp; Android &nbsp;·&nbsp; Hiệu lực từ 09/12/2026</p>
       <hr class="divider" />
     </div>
 
@@ -528,13 +547,12 @@
     <section aria-labelledby="s1">
       <h2 class="section-heading" id="s1">
         <span class="section-num">1.</span>
-        <span>Giới thiệu &amp; Chấp nhận điều khoản</span>
+        <span>Giới thiệu &amp; Phạm vi áp dụng</span>
       </h2>
       <p>
         Chính sách Bảo mật này mô tả rõ ràng, minh bạch cách <strong>Đại Mộng Trường Sinh</strong>
-        ("chúng tôi") xử lý dữ liệu trên thiết bị, sử dụng quyền hệ thống Android, tích hợp dịch vụ
-        quảng cáo bên thứ ba và phân định trách nhiệm khi bạn sử dụng ứng dụng
-        <strong>Luyện gõ phím điện thoại</strong>.
+        ("chúng tôi") xử lý dữ liệu trên thiết bị, sử dụng quyền hệ thống Android và tích hợp dịch vụ
+        quảng cáo bên thứ ba khi bạn sử dụng ứng dụng <strong>Luyện gõ phím điện thoại</strong>.
       </p>
       <p>
         Ứng dụng không yêu cầu đăng ký tài khoản và chúng tôi không vận hành máy chủ riêng để thu thập
@@ -572,17 +590,17 @@
           <strong>Hồ sơ hiển thị:</strong> Tên hiển thị do bạn tự đặt và ảnh đại diện (biểu tượng có sẵn hoặc 01 ảnh bạn tự chọn từ thiết bị).
         </li>
         <li>
-          <strong>Tiến độ, lịch sử &amp; thống kê luyện tập:</strong> Trạng thái hoàn thành bài học theo lộ trình, tiến độ bài tập, lịch sử phiên gõ (tốc độ WPM, độ chính xác, thời lượng), kết quả bài kiểm tra tốc độ, điểm số trò chơi, thống kê từ/ký tự hay gõ sai (bao gồm trạng thái ẩn/khôi phục) và danh sách bài văn bản đánh dấu yêu thích.
+          <strong>Tiến độ, lịch sử &amp; thống kê luyện tập:</strong> Trạng thái hoàn thành bài học theo lộ trình, tiến độ bài tập, lịch sử phiên gõ (tốc độ WPM, độ chính xác, thời lượng), kết quả các bài kiểm tra (tốc độ, văn bản, độ chính xác), thử thách ngày, điểm số trò chơi, thống kê từ/ký tự hay gõ sai (tự động giới hạn theo các phiên gần nhất, bao gồm trạng thái ẩn/khôi phục) và danh sách bài văn bản đánh dấu yêu thích.
         </li>
         <li>
-          <strong>Văn bản tự nhập:</strong> Các đoạn văn bản bạn tự nhập hoặc dán vào chế độ Luyện tập tự do chỉ được xử lý tạm thời trên thiết bị trong suốt phiên luyện tập để đối chiếu ký tự và chấm kết quả; không được gửi ra bên ngoài.
+          <strong>Văn bản tự nhập:</strong> Các đoạn văn bản hoặc tệp tài liệu bạn tự nhập, dán hay chọn vào chế độ Luyện tập tự do chỉ được xử lý cục bộ trên thiết bị trong suốt phiên luyện tập để đối chiếu ký tự và chấm kết quả, không lưu nguyên bản và không gửi ra bên ngoài; tuy nhiên, các từ bạn gõ sai trong phiên có thể được lưu cục bộ vào danh sách thống kê lỗi gõ (và có thể xuất hiện trong báo cáo PDF nếu bạn tự xuất) cho đến khi bạn ẩn hoặc xóa dữ liệu.
         </li>
         <li>
-          <strong>Cài đặt &amp; thông số vận hành cục bộ:</strong> Giao diện (Sáng/Tối/Hệ thống), ngôn ngữ giao diện, ngôn ngữ luyện tập, âm thanh, rung phản hồi, mục tiêu thời gian mỗi ngày, khung giờ nhắc nhở và bộ đếm phiên hợp lệ cục bộ dùng để điều tiết tần suất hiển thị quảng cáo.
+          <strong>Cài đặt &amp; thông số vận hành cục bộ:</strong> Giao diện (Sáng/Tối/Hệ thống), ngôn ngữ giao diện, ngôn ngữ luyện tập, âm thanh, rung phản hồi, mục tiêu thời gian mỗi ngày, khung giờ nhắc nhở, bộ đếm phiên hợp lệ cục bộ và mốc thời gian hiển thị quảng cáo xen kẽ gần nhất dùng để điều tiết tần suất hiển thị quảng cáo.
         </li>
       </ul>
       <p>
-        Ứng dụng <strong>không</strong> yêu cầu hay thu thập họ tên pháp lý, email, số điện thoại, địa chỉ, vị trí GPS chính xác, danh bạ, tin nhắn, camera hay bản ghi âm (toàn bộ hiệu ứng âm thanh trong ứng dụng được tạo sẵn nội bộ); đồng thời <strong>không</strong> tích hợp Firebase Analytics, Crashlytics hay công cụ theo dõi hành vi bên thứ ba nào ngoài dịch vụ quảng cáo Google AdMob nêu tại Mục 3.
+        Ứng dụng <strong>không</strong> tự động yêu cầu hay thu thập họ tên pháp lý, email (ngoại trừ trường hợp bạn chủ động gửi email hỗ trợ như nêu tại Mục 9), số điện thoại, địa chỉ, vị trí GPS chính xác, danh bạ, tin nhắn, camera hay bản ghi âm (toàn bộ hiệu ứng âm thanh trong ứng dụng được tạo sẵn nội bộ); đồng thời <strong>không</strong> tích hợp Firebase Analytics, Crashlytics hay công cụ theo dõi hành vi bên thứ ba nào ngoài dịch vụ quảng cáo Google AdMob nêu tại Mục 3.
       </p>
     </section>
 
@@ -657,9 +675,9 @@
       </div>
 
       <div class="quote accent tight-bottom">
-        <div class="quote-label">Quản lý tùy chọn quảng cáo</div>
+        <div class="quote-label">Quản lý tùy chọn quảng cáo &amp; Đồng thuận (Google UMP)</div>
         <p>
-          Bạn có thể đặt lại Mã quảng cáo Android hoặc quản lý tùy chọn quảng cáo cá nhân hóa bất kỳ lúc nào tại <strong>Cài đặt thiết bị → Google → Quảng cáo (Ads)</strong> (và thông qua các tùy chọn quyền riêng tư áp dụng tại quốc gia/khu vực của bạn nếu có). Việc tắt quảng cáo cá nhân hóa chỉ thay đổi mức độ cá nhân hóa nội dung quảng cáo; ứng dụng vẫn hiển thị quảng cáo thông thường để duy trì dịch vụ miễn phí.
+          Bạn có thể đặt lại Mã quảng cáo Android hoặc quản lý tùy chọn quảng cáo cá nhân hóa bất kỳ lúc nào tại <strong>Cài đặt thiết bị → Google → Quảng cáo (Ads)</strong>. Ứng dụng cũng tích hợp nền tảng quản lý đồng thuận <strong>Google User Messaging Platform (UMP)</strong> để ghi nhận và lưu cục bộ lựa chọn đồng thuận quảng cáo tại các khu vực áp dụng yêu cầu pháp lý (như EEA, UK và các khu vực tương tự); bạn có thể thay đổi lựa chọn bất kỳ lúc nào tại <strong>Cài đặt ứng dụng → Pháp lý &amp; hỗ trợ → Tùy chọn quyền riêng tư quảng cáo</strong> (khi áp dụng) hoặc đặt lại bằng cách xóa dữ liệu ứng dụng trong Cài đặt Android. Việc tắt quảng cáo cá nhân hóa chỉ thay đổi mức độ cá nhân hóa nội dung quảng cáo; ứng dụng vẫn hiển thị quảng cáo thông thường để duy trì dịch vụ miễn phí.
         </p>
       </div>
     </section>
@@ -678,13 +696,16 @@
           <strong>Chọn ảnh đại diện:</strong> Sử dụng bộ chọn ảnh của hệ thống Android (hoặc trình chọn tệp hệ thống trên phiên bản Android cũ), chỉ nhận đúng 01 ảnh duy nhất bạn chủ động chọn. Ứng dụng đã chủ động loại bỏ hoàn toàn quyền đọc toàn bộ thư viện ảnh/video (READ_MEDIA_IMAGES, READ_MEDIA_VIDEO).
         </li>
         <li>
+          <strong>Nhập tệp tài liệu &amp; Bộ nhớ tạm (Luyện tập tự do):</strong> Sử dụng trình chọn tệp hệ thống Android để đọc duy nhất 01 tệp tài liệu bạn chủ động chọn (hỗ trợ các định dạng văn bản/tài liệu tối đa 10 MB) và chỉ đọc bộ nhớ tạm (Clipboard) đúng thời điểm bạn chủ động bấm nút Dán; ứng dụng tuyệt đối không đọc ngầm tệp hay bộ nhớ tạm.
+        </li>
+        <li>
           <strong>Thông báo &amp; Khởi động cùng thiết bị (POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED):</strong> Chỉ dùng để đặt lịch nhắc luyện gõ hằng ngày cục bộ trên điện thoại theo múi giờ của máy và khôi phục lịch nhắc sau khi khởi động lại thiết bị; không sử dụng máy chủ gửi thông báo đẩy.
         </li>
         <li>
           <strong>Rung phản hồi (VIBRATE):</strong> Tạo phản hồi xúc giác nhẹ khi gõ hoặc chơi trò chơi; có thể bật/tắt bất kỳ lúc nào trong phần Cài đặt.
         </li>
         <li>
-          <strong>Xuất báo cáo PDF &amp; Chia sẻ:</strong> Chỉ hoạt động khi bạn chủ động bấm xuất báo cáo thành tích PDF (lưu vào thư mục Downloads/TypingMobile trên Android 10 trở lên hoặc vị trí lưu do bạn chọn) hay chia sẻ qua hộp thoại hệ thống Android.
+          <strong>Xuất báo cáo PDF &amp; Chia sẻ:</strong> Chỉ hoạt động khi bạn chủ động bấm xuất báo cáo thành tích PDF (lưu vào thư mục Downloads/TypingMobile trên Android 10 trở lên hoặc vị trí lưu do bạn chọn) hay chia sẻ qua hộp thoại hệ thống Android. Báo cáo PDF chỉ phục vụ xem/in, không phải bản sao lưu khôi phục dữ liệu.
         </li>
         <li>
           <strong>Kết nối Internet &amp; Mã quảng cáo (INTERNET, ACCESS_NETWORK_STATE, AD_ID và các quyền kỹ thuật liên quan do SDK Google Mobile Ads tự động khai báo khi biên dịch):</strong> Chỉ phục vụ việc tải quảng cáo Google AdMob và mở trang ứng dụng trên Google Play khi bạn chủ động nhấn Đánh giá ứng dụng; tuyệt đối không dùng để truyền nội dung gõ phím ra ngoài.
@@ -704,11 +725,11 @@
         Chúng tôi <strong>cam kết không bán, không cho thuê, không trao đổi và không chia sẻ</strong> bất kỳ nội dung cá nhân hay dữ liệu luyện tập nào của bạn cho bên thứ ba (ngoài dữ liệu kỹ thuật do SDK Google AdMob trực tiếp xử lý như nêu tại Mục 3).
       </p>
       <p>
-        Ứng dụng chủ động tắt tính năng sao lưu tự động lên đám mây của Android (allowBackup="false") nhằm đảm bảo dữ liệu luyện tập luôn nằm gọn trên thiết bị và tránh sai lệch cơ sở dữ liệu khi cài đặt lại. Dữ liệu cục bộ chỉ rời khỏi vùng lưu trữ riêng của ứng dụng khi chính bạn chủ động thao tác:
+        Ứng dụng chủ động tắt cả tính năng sao lưu tự động lên đám mây lẫn chuyển dữ liệu trực tiếp giữa các thiết bị Android (allowBackup="false" và dataExtractionRules) nhằm đảm bảo dữ liệu luyện tập luôn nằm gọn trên thiết bị và tránh sai lệch cơ sở dữ liệu khi cài đặt lại. Dữ liệu cục bộ chỉ rời khỏi vùng lưu trữ riêng của ứng dụng khi chính bạn chủ động thao tác:
       </p>
       <ul class="bullet-list">
         <li>
-          <strong>Xuất báo cáo PDF:</strong> Khi bạn chủ động xuất báo cáo thành tích PDF, tệp sẽ được lưu vào thư mục Downloads/TypingMobile trên thiết bị (hoặc vị trí lưu do bạn trực tiếp chọn).
+          <strong>Xuất báo cáo PDF:</strong> Khi bạn chủ động xuất báo cáo thành tích PDF, tệp tóm tắt để xem/in sẽ được lưu vào thư mục Downloads/TypingMobile trên thiết bị (hoặc vị trí lưu do bạn trực tiếp chọn). Tệp PDF không thể nhập lại để khôi phục tiến độ hay lịch sử vào ứng dụng.
         </li>
         <li>
           <strong>Chia sẻ chủ động:</strong> Khi bạn tự bấm nút Chia sẻ đối với báo cáo PDF hoặc liên kết ứng dụng, tệp hoặc nội dung sẽ đi qua ứng dụng bên thứ ba mà chính bạn lựa chọn trên thiết bị (như Zalo, Gmail, Google Drive...). Việc xử lý dữ liệu sau đó thuộc phạm vi chính sách bảo mật của ứng dụng nhận.
@@ -722,12 +743,12 @@
     <section aria-labelledby="s6">
       <h2 class="section-heading" id="s6">
         <span class="section-num">6.</span>
-        <span>Bảo mật dữ liệu, Thời gian lưu giữ &amp; Miễn trừ trách nhiệm</span>
+        <span>Bảo mật dữ liệu &amp; Thời gian lưu giữ</span>
       </h2>
 
       <h3 class="sub-heading first">6.1. Phạm vi lưu trữ &amp; Thời gian lưu giữ</h3>
       <p>
-        Dữ liệu cục bộ được lưu trong vùng lưu trữ riêng do hệ điều hành Android cấp phát cho ứng dụng. Vì nhà phát triển không thu thập hay lưu giữ dữ liệu người dùng trên máy chủ, <strong>thời gian lưu giữ dữ liệu phía nhà phát triển bằng 0</strong>; dữ liệu chỉ tồn tại trên thiết bị của bạn cho đến khi bạn tự xóa dữ liệu ứng dụng hoặc gỡ cài đặt.
+        Dữ liệu cục bộ được lưu trong vùng lưu trữ riêng do hệ điều hành Android cấp phát cho ứng dụng (riêng tệp PDF tạm tạo ra lúc xuất/chia sẻ nằm trong vùng bộ nhớ đệm riêng của ứng dụng cho đến khi hệ thống hoặc bạn dọn bộ nhớ đệm; chi tiết lỗi gõ tự động giới hạn theo các phiên gần nhất). Vì nhà phát triển không thu thập hay lưu giữ dữ liệu luyện tập trên máy chủ, <strong>thời gian lưu giữ dữ liệu luyện tập phía nhà phát triển bằng 0</strong> (ngoại trừ nội dung trao đổi khi bạn chủ động gửi email hỗ trợ như nêu tại Mục 9); dữ liệu cục bộ chỉ tồn tại trên thiết bị của bạn cho đến khi bạn tự xóa dữ liệu ứng dụng hoặc gỡ cài đặt.
       </p>
 
       <h3 class="sub-heading">6.2. Trách nhiệm tự bảo vệ của người dùng</h3>
@@ -736,19 +757,16 @@
       </p>
       <ul class="bullet-list compact">
         <li>Bảo vệ thiết bị bằng khóa màn hình, giữ hệ điều hành Android luôn cập nhật và tránh cài đặt phần mềm không rõ nguồn gốc.</li>
-        <li>Chủ động xuất báo cáo PDF nếu muốn lưu giữ kết quả thành tích trước khi đổi máy, đặt lại thiết bị hoặc gỡ cài đặt ứng dụng (vì ứng dụng không tự động sao lưu dữ liệu lên đám mây).</li>
+        <li>Chủ động xuất báo cáo PDF nếu muốn lưu giữ bản tóm tắt kết quả thành tích để xem hoặc in trước khi đổi máy, đặt lại thiết bị hoặc gỡ cài đặt ứng dụng (vì ứng dụng tắt sao lưu đám mây/chuyển máy và không có chức năng khôi phục dữ liệu từ tệp PDF).</li>
         <li>Tự quản lý và bảo mật các tệp báo cáo PDF sau khi đã lưu ra thư mục Downloads/TypingMobile (hoặc vị trí bạn chọn) hay chia sẻ ra ứng dụng bên thứ ba, vì các tệp này nằm ngoài vùng lưu trữ riêng của ứng dụng.</li>
       </ul>
 
-      <h3 class="sub-heading">6.3. Giới hạn &amp; Miễn trừ trách nhiệm</h3>
+      <h3 class="sub-heading">6.3. Giới hạn kỹ thuật về lưu trữ cục bộ</h3>
       <div class="quote amber">
         <p>
-          Ứng dụng được cung cấp theo tình trạng hiện có nhằm phục vụ mục đích học tập và rèn luyện kỹ năng cá nhân. Chúng tôi nỗ lực duy trì sự ổn định nhưng không bảo đảm ứng dụng hoạt động hoàn toàn không gián đoạn hay không có lỗi kỹ thuật trên mọi thiết bị và mọi phiên bản hệ điều hành tùy biến. Không có phương thức lưu trữ điện tử nào bảo đảm an toàn tuyệt đối 100%; do đó chúng tôi không cam kết tính an toàn tuyệt đối đối với dữ liệu lưu cục bộ ngoài phạm vi kiểm soát kỹ thuật hợp lý của ứng dụng.
+          Không có phương thức lưu trữ điện tử nào bảo đảm an toàn tuyệt đối 100%. Dù ứng dụng lưu trữ dữ liệu trong vùng lưu trữ riêng của Android, chúng tôi không thể cam kết tính an toàn tuyệt đối đối với dữ liệu cục bộ trước các yếu tố ngoài phạm vi kiểm soát kỹ thuật hợp lý của ứng dụng (như thiết bị đã can thiệp quyền hệ thống/root, phần mềm độc hại trên máy, lỗ hổng hệ điều hành hoặc hư hỏng phần cứng). Vui lòng xem thêm tuyên bố "theo hiện trạng" và giới hạn trách nhiệm chung tại <strong>Điều khoản sử dụng</strong> trong phần Cài đặt của ứng dụng.
         </p>
       </div>
-      <p>
-        <strong>Trong phạm vi tối đa được pháp luật áp dụng cho phép, Đại Mộng Trường Sinh</strong> không chịu trách nhiệm bồi thường đối với bất kỳ tổn thất, mất mát, hư hỏng, gián đoạn sử dụng, tiết lộ hoặc truy cập trái phép dữ liệu nào phát sinh từ các nguyên nhân nằm ngoài tầm kiểm soát hợp lý của ứng dụng — bao gồm nhưng không giới hạn ở: mất hoặc bị đánh cắp thiết bị, thiết bị đã can thiệp quyền hệ thống (root/ROM tùy biến), hỏng phần cứng, lỗi hệ điều hành Android, tác động từ phần mềm độc hại trên thiết bị, thao tác xóa nhầm của người dùng, gỡ cài đặt hoặc đặt lại thiết bị mà chưa xuất báo cáo PDF, lộ tệp báo cáo PDF sau khi xuất/chia sẻ, hoặc nội dung quảng cáo, đường dẫn ngoài và sự cố kỹ thuật từ dịch vụ bên thứ ba (Google Play, Google AdMob, ứng dụng nhận tệp chia sẻ).
-      </p>
     </section>
 
     <hr class="divider" />
@@ -767,11 +785,11 @@
           <strong>Xóa dữ liệu ngay trong ứng dụng:</strong>
           <ul class="bullet-list compact">
             <li><strong>Xóa tiến trình:</strong> Đặt lại tiến độ bài học theo ngôn ngữ đang chọn hoặc toàn bộ; giữ nguyên lịch sử phiên gõ.</li>
-            <li><strong>Đặt lại toàn bộ dữ liệu:</strong> Xóa tiến trình bài học, lịch sử phiên gõ và đưa các cài đặt chính (âm thanh, rung phản hồi, giao diện, mục tiêu hằng ngày, nhắc nhở) về mặc định.</li>
+            <li><strong>Đặt lại toàn bộ dữ liệu:</strong> Xóa tiến trình bài học, lịch sử phiên gõ (gồm điểm trò chơi, kết quả kiểm tra và thống kê từ gõ sai), hồ sơ hiển thị, ảnh đại diện cục bộ, từ đã ẩn, bài văn bản yêu thích và đưa các cài đặt chính về mặc định. Riêng ngôn ngữ hiện tại, bộ đếm/mốc điều tiết quảng cáo, trạng thái đồng thuận UMP và tệp PDF tạm trong bộ nhớ đệm chỉ được xóa sạch hoàn toàn qua Cài đặt Android hoặc khi gỡ cài đặt.</li>
           </ul>
         </li>
         <li>
-          <strong>Xóa sạch hoàn toàn &amp; thu hồi quyền:</strong> Để xóa vĩnh viễn toàn bộ dữ liệu cục bộ trên thiết bị (bao gồm hồ sơ, ảnh đại diện nội bộ, điểm trò chơi, kết quả kiểm tra, thống kê lỗi và mọi dữ liệu khác), bạn có thể dùng chức năng Xóa dữ liệu ứng dụng trong Cài đặt hệ thống Android hoặc gỡ cài đặt ứng dụng. Bạn cũng có thể thu hồi quyền Thông báo hoặc đặt lại Mã quảng cáo bất kỳ lúc nào trong Cài đặt Android.
+          <strong>Xóa sạch hoàn toàn &amp; thu hồi quyền:</strong> Để xóa vĩnh viễn toàn bộ dữ liệu cục bộ trên thiết bị (bao gồm bộ nhớ đệm và trạng thái đồng thuận quảng cáo), bạn có thể dùng chức năng Xóa dữ liệu ứng dụng trong Cài đặt hệ thống Android hoặc gỡ cài đặt ứng dụng. Bạn có thể thu hồi quyền Thông báo hoặc đặt lại Mã quảng cáo bất kỳ lúc nào trong Cài đặt Android.
         </li>
       </ul>
     </section>
@@ -785,7 +803,7 @@
         <span>Quyền riêng tư của trẻ em</span>
       </h2>
       <p>
-        Ứng dụng hướng tới người dùng phổ thông và <strong>không</strong> nhắm mục tiêu riêng tới trẻ em dưới 13 tuổi (hoặc độ tuổi đồng ý tối thiểu theo pháp luật áp dụng tại nơi bạn cư trú). Chúng tôi không cố ý thu thập thông tin định danh cá nhân từ trẻ em. Nếu bạn là phụ huynh hoặc người giám hộ và có thắc mắc hoặc yêu cầu liên quan đến quyền riêng tư hay quảng cáo trong ứng dụng, vui lòng liên hệ qua email tại Mục 10 để được hỗ trợ kịp thời.
+        Ứng dụng hướng tới người dùng phổ thông từ đủ <strong>13 tuổi trở lên</strong> (hoặc độ tuổi đồng thuận số tối thiểu theo pháp luật áp dụng tại nơi bạn cư trú) và <strong>không</strong> nhắm mục tiêu tới trẻ em dưới 13 tuổi. Trẻ dưới độ tuổi quy định chỉ nên sử dụng ứng dụng khi có sự đồng ý và giám sát của cha mẹ hoặc người giám hộ hợp pháp. Chúng tôi không cố ý thu thập thông tin định danh cá nhân từ trẻ em. Nếu bạn là phụ huynh hoặc người giám hộ và có thắc mắc hoặc yêu cầu liên quan đến quyền riêng tư hay quảng cáo trong ứng dụng, vui lòng liên hệ qua email tại Mục 9 để được hỗ trợ kịp thời.
       </p>
     </section>
 
@@ -795,31 +813,13 @@
     <section aria-labelledby="s9">
       <h2 class="section-heading" id="s9">
         <span class="section-num">9.</span>
-        <span>Bản quyền &amp; Trách nhiệm đối với nội dung tự nhập</span>
-      </h2>
-      <ul class="bullet-list wide">
-        <li>
-          <strong>Quyền sở hữu của ứng dụng:</strong> Toàn bộ mã nguồn, thiết kế giao diện, biểu trưng, hiệu ứng âm thanh tổng hợp nội bộ và hệ thống bài học/bài tập biên soạn sẵn thuộc quyền sở hữu hợp pháp của Đại Mộng Trường Sinh. Nghiêm cấm sao chép, dịch ngược, sửa đổi, phân phối lại hoặc khai thác thương mại trái phép khi chưa có sự đồng ý bằng văn bản.
-        </li>
-        <li>
-          <strong>Nội dung do người dùng tự đưa vào:</strong> Bạn giữ quyền đối với mọi văn bản hoặc hình ảnh do chính bạn tự nhập, dán hoặc chọn vào ứng dụng trên thiết bị cá nhân, đồng thời tự chịu hoàn toàn trách nhiệm trước pháp luật (bao gồm bản quyền, quyền riêng tư của bên thứ ba và tính hợp pháp của nội dung). Nhà phát triển không kiểm duyệt, không lưu trữ và không chịu bất kỳ trách nhiệm hay khiếu nại nào phát sinh từ nội dung do người dùng tự đưa vào.
-        </li>
-      </ul>
-    </section>
-
-    <hr class="divider" />
-
-    <!-- Section 10 -->
-    <section aria-labelledby="s10">
-      <h2 class="section-heading" id="s10">
-        <span class="section-num">10.</span>
         <span>Thay đổi chính sách, Hiệu lực &amp; Liên hệ</span>
       </h2>
       <p>
         Chúng tôi có quyền cập nhật, điều chỉnh Chính sách Bảo mật này khi ứng dụng thay đổi tính năng hoặc để tuân thủ quy định pháp luật hiện hành và chính sách của Google Play. Phiên bản cập nhật có hiệu lực kể từ Ngày hiệu lực mới ghi ở đầu tài liệu; việc bạn tiếp tục sử dụng ứng dụng sau thời điểm đó đồng nghĩa với việc bạn chấp nhận Chính sách sửa đổi. Trường hợp bất kỳ nội dung nào trong Chính sách này bị hạn chế hiệu lực theo quy định pháp luật bắt buộc tại nơi bạn cư trú, các phần còn lại vẫn giữ nguyên hiệu lực áp dụng đầy đủ.
       </p>
       <p>
-        Mọi câu hỏi, góp ý hoặc khiếu nại liên quan đến quyền riêng tư, dữ liệu hay bản quyền nội dung xin vui lòng liên hệ trước với chúng tôi để được tiếp nhận và giải quyết kịp thời:
+        Mọi câu hỏi, góp ý hoặc yêu cầu liên quan đến quyền riêng tư và dữ liệu xin vui lòng liên hệ với chúng tôi. Nếu bạn chủ động gửi email hỗ trợ, chúng tôi chỉ sử dụng địa chỉ email và nội dung bạn cung cấp để giải đáp yêu cầu, không dùng cho mục đích tiếp thị, không chia sẻ cho bên thứ ba và sẵn sàng xóa lịch sử trao đổi khi bạn yêu cầu:
       </p>
       <ul class="bullet-list">
         <li><strong>Nhà phát triển:</strong> Đại Mộng Trường Sinh</li>
