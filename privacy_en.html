@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Typing Mobile</title>
+  <meta name="description" content="Official Privacy Policy of the Typing Mobile Android application developed by Đại Mộng Trường Sinh." />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root {
+      --bg: #F6F7FB;
+      --surface: #FFFFFF;
+      --border: #E2E8F2;
+      --divider: rgba(15, 23, 42, 0.08);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-section: #64748B;
+      --accent: #4F46E5;
+      --accent-soft: rgba(79, 70, 229, 0.10);
+      --emerald: #059669;
+      --amber: #D97706;
+      --dot: rgba(71, 85, 105, 0.70);
+      --toast-bg: #0F172A;
+      --toast-fg: #F8FAFC;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0B0E17;
+        --surface: #131826;
+        --border: rgba(255, 255, 255, 0.085);
+        --divider: rgba(255, 255, 255, 0.08);
+        --text-primary: #F4F6FB;
+        --text-secondary: #9AA6BF;
+        --text-section: #64718E;
+        --accent: #6366F1;
+        --accent-soft: rgba(99, 102, 241, 0.16);
+        --emerald: #34D399;
+        --amber: #FBBF24;
+        --dot: rgba(154, 166, 191, 0.70);
+        --toast-bg: #1E293B;
+        --toast-fg: #F8FAFC;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0B0E17;
+      --surface: #131826;
+      --border: rgba(255, 255, 255, 0.085);
+      --divider: rgba(255, 255, 255, 0.08);
+      --text-primary: #F4F6FB;
+      --text-secondary: #9AA6BF;
+      --text-section: #64718E;
+      --accent: #6366F1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --emerald: #34D399;
+      --amber: #FBBF24;
+      --dot: rgba(154, 166, 191, 0.70);
+      --toast-bg: #1E293B;
+      --toast-fg: #F8FAFC;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text-secondary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lang-link {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lang-link:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .topbar-title {
+      margin: 0;
+      font-size: 17.5px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      text-align: center;
+      flex: 1;
+    }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .theme-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.95);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 2px;
+      background: transparent;
+      transition: background-color 0.2s ease;
+    }
+
+    .progress-track.visible {
+      background: var(--divider);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    /* Main Document Container */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 20px 44px;
+    }
+
+    .doc-header h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .doc-meta {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      line-height: 1.45;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .divider {
+      border: 0;
+      height: 1px;
+      background: var(--divider);
+      margin: 22px 0;
+    }
+
+    /* Section Headings */
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-size: 17px;
+      line-height: 1.35;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .section-num {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .sub-heading {
+      margin: 16px 0 6px;
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sub-heading.first {
+      margin-top: 4px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 14.8px;
+      line-height: 1.68;
+      color: var(--text-secondary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Editorial Quotes */
+    .quote {
+      margin: 12px 0 14px;
+      padding: 2px 0 2px 14px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .quote.emerald {
+      border-left-color: var(--emerald);
+      margin-top: 2px;
+    }
+
+    .quote.amber {
+      border-left-color: var(--amber);
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+
+    .quote.tight-bottom {
+      margin-bottom: 0;
+    }
+
+    .quote-label {
+      margin: 0 0 4px;
+      font-size: 13.8px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .quote.emerald .quote-label {
+      color: var(--emerald);
+    }
+
+    .quote.accent .quote-label {
+      color: var(--accent);
+    }
+
+    /* Bullet Lists */
+    .bullet-list {
+      list-style: none;
+      margin: 8px 0 12px;
+      padding: 0 0 0 4px;
+    }
+
+    .bullet-list.tight {
+      margin-top: 6px;
+    }
+
+    .bullet-list > li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 8px;
+      font-size: 14.5px;
+      line-height: 1.64;
+      color: var(--text-secondary);
+    }
+
+    .bullet-list.wide > li {
+      margin-bottom: 10px;
+    }
+
+    .bullet-list.compact > li {
+      margin-bottom: 6px;
+    }
+
+    .bullet-list > li:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullet-list > li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--dot);
+    }
+
+    .bullet-list .bullet-list {
+      margin: 6px 0 2px;
+      padding-left: 12px;
+    }
+
+    /* Link Rows */
+    .link-group {
+      margin-top: 10px;
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 6px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .link-row:hover {
+      background: var(--accent-soft);
+    }
+
+    .link-main {
+      min-width: 0;
+      flex: 1;
+      text-decoration: none;
+    }
+
+    .link-title {
+      display: block;
+      font-size: 14.2px;
+      line-height: 1.35;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .link-url {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.8px;
+      line-height: 1.35;
+      color: var(--accent);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .row-divider {
+      border: 0;
+      height: 1px;
+      background: var(--divider);
+      margin: 0;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Email Row */
+    .email-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 4px;
+      margin: 4px 0;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .email-row:hover {
+      background: var(--accent-soft);
+    }
+
+    .email-text {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .email-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .email-link:hover {
+      text-decoration: underline;
+    }
+
+    .email-copy {
+      color: var(--accent);
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--divider);
+      text-align: center;
+    }
+
+    .copyright {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text-section);
+    }
+
+    .back-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--accent);
+      font-size: 13.8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .back-top-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: var(--toast-bg);
+      color: var(--toast-fg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (min-width: 720px) {
+      .container {
+        padding: 28px 32px 56px;
+      }
+      .doc-header h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="lang-link" href="./index.html" title="Xem bản Tiếng Việt" aria-label="Switch to Vietnamese">VI</a>
+      <div class="topbar-title">Privacy Policy</div>
+      <button type="button" class="theme-btn" id="themeToggle" title="Toggle Light / Dark theme" aria-label="Toggle Light or Dark theme">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="progress-track" id="progressTrack">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <div class="doc-header">
+      <h1>Typing Mobile</h1>
+      <p class="doc-meta">Đại Mộng Trường Sinh &nbsp;·&nbsp; Android &nbsp;·&nbsp; Effective Dec 9, 2026</p>
+      <hr class="divider" />
+    </div>
+
+    <!-- Section 1 -->
+    <section aria-labelledby="s1">
+      <h2 class="section-heading" id="s1">
+        <span class="section-num">1.</span>
+        <span>Introduction &amp; Scope</span>
+      </h2>
+      <p>
+        This Privacy Policy explains clearly and transparently how <strong>Đại Mộng Trường Sinh</strong>
+        ("we", "us") handles on-device data, uses Android system permissions, and integrates third-party
+        advertising services when you use <strong>Typing Mobile</strong>.
+      </p>
+      <p>
+        The app does not require account registration, and we do not operate our own servers to collect
+        or store user practice data. By installing and using the app, you confirm that you have read,
+        understood, and agreed to this Privacy Policy. If you do not agree with any part of it, please
+        stop using and uninstall the app.
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 2 -->
+    <section aria-labelledby="s2">
+      <h2 class="section-heading" id="s2">
+        <span class="section-num">2.</span>
+        <span>Local Data &amp; Typing Input Commitment</span>
+      </h2>
+      <div class="quote emerald">
+        <div class="quote-label">Clear commitment on what you type</div>
+        <p>
+          Inside the app, you type directly with your phone's existing keyboard into practice lessons,
+          speed tests, and typing games. The app is <strong>not a system keyboard (IME)</strong>, does
+          not intercept device-wide typing, and strictly <strong>never reads, records, or tracks</strong>
+          anything you type in other apps (such as messages, passwords, banking apps, or browsers). We
+          <strong>do not collect, upload to any server, or access</strong> what you type or your personal
+          practice data.
+        </p>
+      </div>
+      <p>
+        All data below is processed and stored exclusively on your Android device to power your practice experience:
+      </p>
+      <ul class="bullet-list">
+        <li>
+          <strong>Display profile:</strong> Your chosen display name and avatar (a built-in icon or a single photo you pick from your device).
+        </li>
+        <li>
+          <strong>Practice progress, history &amp; statistics:</strong> Lesson completion status along the roadmap, exercise progress, typing session history (WPM, accuracy, duration), speed/text/accuracy test results, daily challenge records, game scores, frequently mistyped word/character statistics (automatically limited to recent sessions, including hidden/restored states), and favorite library texts.
+        </li>
+        <li>
+          <strong>Custom text input:</strong> Text or documents you type, paste, or import into Free Practice are processed locally on-device during the active session to compare characters and score your result; full text is neither stored nor sent externally. However, words you mistype during the session may be saved locally in mistake statistics (and may appear in exported PDF reports) until you hide or clear data.
+        </li>
+        <li>
+          <strong>Local settings &amp; operational counters:</strong> Theme (Light/Dark/System), app and typing language, sound effects, vibration feedback, daily time goal, reminder schedule, a local completed-session counter, and the timestamp of the last interstitial ad used to pace ad frequency.
+        </li>
+      </ul>
+      <p>
+        The app does <strong>not</strong> automatically request or collect your legal name, email (except when you voluntarily email us for support as described in Section 9), phone number, address, precise GPS location, contacts, messages, camera, or audio recordings (all sound effects are synthesized locally); it also does <strong>not</strong> include Firebase Analytics, Crashlytics, or any other third-party behavioral tracking SDK besides Google AdMob described in Section 3.
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 3 -->
+    <section aria-labelledby="s3">
+      <h2 class="section-heading" id="s3">
+        <span class="section-num">3.</span>
+        <span>Advertising &amp; Third-Party Services (Google AdMob)</span>
+      </h2>
+      <p>
+        To keep the app free, we integrate the <strong>Google AdMob</strong> SDK (provided and operated by Google LLC) using 3 formats:
+      </p>
+      <ul class="bullet-list">
+        <li>
+          <strong>Banner ads:</strong> Displayed on select screens (never shown while actively typing).
+        </li>
+        <li>
+          <strong>Interstitial ads:</strong> Shown at a capped frequency after completing practice sessions.
+        </li>
+        <li>
+          <strong>Rewarded ads:</strong> Shown only when you explicitly choose to watch an ad for an extra continue in a game.
+        </li>
+      </ul>
+      <p>
+        When loading and displaying ads, the Google AdMob SDK may automatically collect and process certain technical data for ad delivery, measurement, and fraud prevention, including:
+      </p>
+      <ul class="bullet-list compact">
+        <li>Android Advertising ID (AAID).</li>
+        <li>IP address (which may be used to estimate general region).</li>
+        <li>Device technical details (model, Android OS version, device language).</li>
+        <li>Ad interaction data (impressions, taps) and SDK performance diagnostics.</li>
+      </ul>
+      <p>
+        All technical data above is collected, stored, and processed directly by <strong>Google LLC</strong> on Google's systems under Google's own policies. <strong>Đại Mộng Trường Sinh</strong> does not collect, store, or have access to that data and is not responsible for data processing or ad content delivered by third parties through Google AdMob. You can review full details at:
+      </p>
+
+      <div class="link-group">
+        <div class="link-row">
+          <a class="link-main" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+            <span class="link-title">Google Privacy Policy</span>
+            <span class="link-url">https://policies.google.com/privacy</span>
+          </a>
+          <button type="button" class="copy-btn" data-copy="https://policies.google.com/privacy" data-label="Google Privacy Policy link" title="Copy link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>Copy</span>
+          </button>
+        </div>
+        <hr class="row-divider" />
+        <div class="link-row">
+          <a class="link-main" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+            <span class="link-title">How Google uses information from partner apps</span>
+            <span class="link-url">https://policies.google.com/technologies/partner-sites</span>
+          </a>
+          <button type="button" class="copy-btn" data-copy="https://policies.google.com/technologies/partner-sites" data-label="Google partner sites link" title="Copy link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>Copy</span>
+          </button>
+        </div>
+        <hr class="row-divider" />
+        <div class="link-row">
+          <a class="link-main" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">
+            <span class="link-title">Google Advertising Technologies Policy</span>
+            <span class="link-url">https://policies.google.com/technologies/ads</span>
+          </a>
+          <button type="button" class="copy-btn" data-copy="https://policies.google.com/technologies/ads" data-label="Google advertising policy link" title="Copy link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="quote accent tight-bottom">
+        <div class="quote-label">Manage ad preferences &amp; consent (Google UMP)</div>
+        <p>
+          You can reset your Android Advertising ID or manage personalized ad preferences at any time under <strong>Device Settings → Google → Ads</strong>. The app also integrates <strong>Google User Messaging Platform (UMP)</strong> to request and locally store ad consent choices in regions requiring consent (such as the EEA, UK, and similar jurisdictions). You can update your choices at any time in <strong>App Settings → Legal &amp; Support → Ad Privacy Options</strong> (where available) or reset them via Clear Storage in Android Settings. Opting out of personalized ads changes ad personalization only; standard non-personalized ads remain displayed to support the free app.
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 4 -->
+    <section aria-labelledby="s4">
+      <h2 class="section-heading" id="s4">
+        <span class="section-num">4.</span>
+        <span>Android Permissions &amp; Specific Purposes</span>
+      </h2>
+      <p>The app requests and uses only the minimum permissions required for each feature:</p>
+      <ul class="bullet-list wide">
+        <li>
+          <strong>Avatar selection:</strong> Uses the Android system Photo Picker (or system file picker on older Android versions), receiving only the single image you choose. Broad gallery permissions (READ_MEDIA_IMAGES, READ_MEDIA_VIDEO) are explicitly removed.
+        </li>
+        <li>
+          <strong>Document import &amp; Clipboard paste (Free Practice):</strong> Uses the Android system file picker to read only the single document you explicitly select (supported text/document formats up to 10 MB) and reads the Clipboard only when you tap Paste; the app never accesses files or the clipboard in the background.
+        </li>
+        <li>
+          <strong>Notifications &amp; Boot restoration (POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED):</strong> Used solely to schedule local daily typing reminders in your device's time zone and restore the schedule after a reboot; no remote push server is used.
+        </li>
+        <li>
+          <strong>Haptic feedback (VIBRATE):</strong> Provides subtle vibration feedback while typing or playing games; can be toggled off anytime in Settings.
+        </li>
+        <li>
+          <strong>PDF report export &amp; sharing:</strong> Runs only when you explicitly export a PDF report (saved to Downloads/TypingMobile on Android 10+ or a folder you select) or share via the Android system share sheet. Exported PDFs are printable summaries only and cannot restore app data.
+        </li>
+        <li>
+          <strong>Internet &amp; Advertising ID (INTERNET, ACCESS_NETWORK_STATE, AD_ID and related technical permissions declared by the Google Mobile Ads SDK):</strong> Used strictly to load Google AdMob ads and open the Google Play store page when you choose to rate the app; never used to transmit typing content.
+        </li>
+      </ul>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 5 -->
+    <section aria-labelledby="s5">
+      <h2 class="section-heading" id="s5">
+        <span class="section-num">5.</span>
+        <span>Data Sharing &amp; On-Device Storage</span>
+      </h2>
+      <p>
+        We <strong>do not sell, rent, trade, or share</strong> any of your personal content or practice data with third parties (aside from technical data handled directly by the Google AdMob SDK as noted in Section 3).
+      </p>
+      <p>
+        Both Android automatic cloud backup and direct device-to-device data transfer are intentionally disabled (allowBackup="false" and dataExtractionRules) so your practice database remains strictly on-device and consistent across reinstalls. Local data leaves the app's private storage only when you actively initiate an action:
+      </p>
+      <ul class="bullet-list">
+        <li>
+          <strong>Exporting a PDF report:</strong> When you export a PDF report, a printable summary file is saved to Downloads/TypingMobile on your device (or another location you pick). PDF reports cannot be imported back to restore progress or history.
+        </li>
+        <li>
+          <strong>User-initiated sharing:</strong> When you tap Share for a PDF report or app link, the file or content passes to the third-party app you choose (such as Gmail, Google Drive, or messaging apps). Further handling is governed by that receiving app's privacy policy.
+        </li>
+      </ul>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 6 -->
+    <section aria-labelledby="s6">
+      <h2 class="section-heading" id="s6">
+        <span class="section-num">6.</span>
+        <span>Data Security &amp; Retention</span>
+      </h2>
+
+      <h3 class="sub-heading first">6.1. Storage Scope &amp; Retention Period</h3>
+      <p>
+        Local data is stored inside the private app sandbox managed by Android (temporary PDF files created during export/sharing sit in the app's private cache until cleared by Android or via Clear Cache/Clear Storage, and detailed mistake records are automatically pruned to recent sessions). Because the developer does not collect or host practice data on any server, <strong>developer-side practice data retention is zero</strong> (except when you voluntarily email us for support as noted in Section 9); local data stays on your device only until you clear app data or uninstall the app.
+      </p>
+
+      <h3 class="sub-heading">6.2. User Security Responsibility</h3>
+      <p>
+        Because all practice data resides solely on your Android device, safeguarding your device and local files is your responsibility. We recommend:
+      </p>
+      <ul class="bullet-list compact">
+        <li>Protecting your device with a screen lock, keeping Android updated, and avoiding untrusted software.</li>
+        <li>Exporting a PDF report if you want to keep a printable performance summary before switching devices, factory resetting, or uninstalling the app (cloud backup and device-to-device transfer are disabled, and PDF files cannot restore app progress).</li>
+        <li>Managing and securing exported PDF report files stored in Downloads/TypingMobile (or shared to third-party apps), as those files sit outside the app's private storage.</li>
+      </ul>
+
+      <h3 class="sub-heading">6.3. Technical Limitations of Local Storage</h3>
+      <div class="quote amber">
+        <p>
+          No electronic storage method is 100% impenetrable. Although the app stores data inside Android's private app sandbox, we cannot guarantee absolute security for local data against factors outside the app's reasonable technical control (such as rooted devices, device malware, OS vulnerabilities, or hardware failure). Please see <strong>Terms of Use</strong> under App Settings for the general "as is" / "as available" disclaimer and limitation of liability.
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 7 -->
+    <section aria-labelledby="s7">
+      <h2 class="section-heading" id="s7">
+        <span class="section-num">7.</span>
+        <span>Your Data Controls</span>
+      </h2>
+      <ul class="bullet-list wide">
+        <li>
+          <strong>View, edit &amp; export:</strong> You can change your display name, update or remove your avatar, hide or restore mistyped words, adjust preferences, and export PDF reports at any time inside the app.
+        </li>
+        <li>
+          <strong>Delete data inside the app:</strong>
+          <ul class="bullet-list compact">
+            <li><strong>Reset lesson progress:</strong> Resets lesson progress for the current language or all languages while keeping session history.</li>
+            <li><strong>Reset all data:</strong> Erases lesson progress, typing history (including game scores, test results, and mistake statistics), display profile, local avatar file, hidden error words, favorite texts, and restores core settings to defaults. Selected language, local ad-pacing counters/timestamps, UMP consent state, and temporary cached PDF files are fully removed only via Clear Storage in Android Settings or by uninstalling the app.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Complete removal &amp; revoking permissions:</strong> To permanently erase all local data on your device (including cached files and ad consent state), use Clear Storage in Android Settings or uninstall the app. You may revoke Notification permissions or reset your Advertising ID at any time in Android Settings.
+        </li>
+      </ul>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 8 -->
+    <section aria-labelledby="s8">
+      <h2 class="section-heading" id="s8">
+        <span class="section-num">8.</span>
+        <span>Children's Privacy</span>
+      </h2>
+      <p>
+        This app is intended for a general audience aged <strong>13 and older</strong> (or the minimum age of digital consent under applicable local law) and is <strong>not</strong> directed to children under 13. Users below the applicable age should use the app only with the consent and supervision of a parent or legal guardian. We do not knowingly collect personally identifiable information from children. If you are a parent or guardian with privacy or advertising questions, please contact us via the email in Section 9 for prompt assistance.
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Section 9 -->
+    <section aria-labelledby="s9">
+      <h2 class="section-heading" id="s9">
+        <span class="section-num">9.</span>
+        <span>Policy Changes, Effective Date &amp; Contact</span>
+      </h2>
+      <p>
+        We may update this Privacy Policy as app features evolve or to comply with applicable laws and Google Play policies. Any updated version takes effect on the new Effective Date shown at the top of this document; continuing to use the app afterward indicates acceptance of the revised policy. If any provision is limited by mandatory local law, all remaining provisions remain in full force.
+      </p>
+      <p>
+        For any questions, feedback, or inquiries regarding privacy and data, please contact us. If you voluntarily send us a support email, we use your email address and message solely to respond to your inquiry, never for marketing or sharing with third parties, and will delete support correspondence upon your request:
+      </p>
+      <ul class="bullet-list">
+        <li><strong>Developer:</strong> Đại Mộng Trường Sinh</li>
+      </ul>
+      <div class="email-row">
+        <div class="email-text">
+          <strong>Support email:</strong>
+          <a class="email-link" href="mailto:tuysinhmong@gmail.com">tuysinhmong@gmail.com</a>
+        </div>
+        <button type="button" class="copy-btn email-copy" data-copy="tuysinhmong@gmail.com" data-label="support email">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy</span>
+        </button>
+      </div>
+      <ul class="bullet-list tight">
+        <li>
+          <strong>Response commitment:</strong> We are committed to reviewing and addressing all valid questions and requests promptly, transparently, and respectfully.
+        </li>
+      </ul>
+    </section>
+
+    <footer class="doc-footer">
+      <p class="copyright">© 2026 Đại Mộng Trường Sinh · Typing Mobile</p>
+      <button type="button" class="back-top-btn" id="backToTop">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+        <span>Back to top</span>
+      </button>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var progressTrack = document.getElementById('progressTrack');
+      var progressFill = document.getElementById('progressFill');
+      var backToTop = document.getElementById('backToTop');
+      var themeToggle = document.getElementById('themeToggle');
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      function updateProgress() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        var visible = scrollTop > 8;
+        progressTrack.classList.toggle('visible', visible);
+        var pct = visible && maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+        progressFill.style.width = pct.toFixed(2) + '%';
+      }
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+      updateProgress();
+
+      backToTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-copy');
+          var label = btn.getAttribute('data-label') || 'text';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(function () {
+              showToast('Copied ' + label);
+            }).catch(function () {
+              showToast('Unable to copy automatically');
+            });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = val;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              showToast('Copied ' + label);
+            } catch (e) {
+              showToast('Unable to copy automatically');
+            }
+            document.body.removeChild(ta);
+          }
+        });
+      });
+
+      function isDarkNow() {
+        var explicit = document.documentElement.getAttribute('data-theme');
+        if (explicit === 'dark') return true;
+        if (explicit === 'light') return false;
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+
+      themeToggle.addEventListener('click', function () {
+        var next = isDarkNow() ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+      });
+    })();
+  </script>
+</body>
+</html>
